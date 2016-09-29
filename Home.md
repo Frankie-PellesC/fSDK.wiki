@@ -52,29 +52,39 @@ The keypoints of this project are:
       Many native MS headers are write with C++ in mind, and for this reason are not ANSI compliant.
       I.e. structs, unions, class, enumerations and global namespaces are all coincident in C++.
       Consider these 2 declarations:
+
 `            struct foo`
             `{`
                 `int bar;`
             `};`
+
         or
+
 `            typedef struct`
             `{`
                 `int bar;`
             `} foo;`
+
       Under C++ you can declare a variable of type 'foo' indifferently with both declarations because
       the global and struct namespaces are coincident meaning that the type 'foo' will be defined in
       any case, and the statement:
+
 `            foo mystruct = {0};`
+
       will not produce errors with both declarations.
       But in C, in the first case, the type 'foo' is defined only in the structs namespace, and the
       statement above will produce an error. To make it work it should be:
+
 `            struct foo mystruct = {0};`
+
       In the second case it will work for both.
       The solution used is a tweeking of declarations:
+
 `            struct foo`
             `{`
                 `int bar;`
             `} foo;`
+
       The above code defines 'foo' in both namespaces and fix the ANSI compliance  (or at least should...).
     - Porting of C++ only headers.
       Many headers are C++ only, even if their content can be used under plain C. An example of this
