@@ -8,7 +8,7 @@ But nowadays sources available around make use of functions and interfaces that 
 in the actual distribution. This make very difficult to compile them under PellesC
 set of headers and libraries.
 This installer will made them available in the compiler include\win directory to let
-you use them in your programs, including fGdiPlusFlat.h to use GDI+ under plain 'C'.
+you use them in your programs, including **fGdiPlusFlat.h to use GDI+ under plain 'C'.
 
 The setup also installs an Updated version for strmiids.lib (normally available only
 from MS sdk) This version contains all MS GUID's at this date.
@@ -20,20 +20,20 @@ You'll understand that I couldn't have deep checked all headers! And even if I c
 To solve them I need your cooperation. Check against you projects and report errors possibly with a small sample that reproduce the problem.
 I'll wait your feedbacks to fix the package then move it to contributions.
 
-The keypoints of this project are:
-    - Compilation speedup:
-        - Because headers will be used in a plain C compiler all references, and conditional
+-The keypoints of this project are:
+    + Compilation speedup:
+        * Because headers will be used in a plain C compiler all references, and conditional
           compilation related to C++, has been removed.
-        - For similiar reasons have been removed all conditional compilation related to MIDL,
+        * For similiar reasons have been removed all conditional compilation related to MIDL,
           PREFAST and annotations.
-        - These headers will never be intended for MAC & relatives. So any conditional compilation
+        * These headers will never be intended for MAC & relatives. So any conditional compilation
           and references to _MAC has been removed.
-        - These headers are intended for PellesC, so almost all references to _MSC_VER have
+        * These headers are intended for PellesC, so almost all references to _MSC_VER have
           been translated to __POCC__ equivalent.
-    - MS compliance.
+    + MS compliance.
       Because many sources available have been written for MSVC compilers the headers have been
       'adjusted' to fit MS requirements. Some of the technical problems found are:
-        - Missing __declspec(selectany). MS is used to multiply define symbols tagging them with this
+        * Missing __declspec(selectany). MS is used to multiply define symbols tagging them with this
           specifier. This creates a kind of a 'weak' symbol that the compiler should ignore when
           multiply defined. Note that the PellesC linker have the option '/FORCE:MULTIPLE' that could
           mimic the behaviour of __declspec(selectany), but, opposed to the specifier working way, it
@@ -42,51 +42,35 @@ The keypoints of this project are:
           #define.
           This should work well for base types (int, char, float, double, etc), but could be a problem
           with complex types (structs, unions, etc).
-        - GUIDs, PROPKEYSs and other complex types that are tagged by __declspec(selectany).
+        * GUIDs, PROPKEYSs and other complex types that are tagged by __declspec(selectany).
           They are required for reference on each source file that includes the header.
           The solution used is to tie them to conditional definition. The symbols are normally defined
           as 'extern', and instanziated only if the preprocessor symbol 'INITGUID' is defined. Defining
           the symbol in only one source, before the header #include, creates a single instance of the
           symbol while there are multiple extern references.
-    - ANSI C compliance.
+    + ANSI C compliance.
       Many native MS headers are write with C++ in mind, and for this reason are not ANSI compliant.
       I.e. structs, unions, class, enumerations and global namespaces are all coincident in C++.
       Consider these 2 declarations:
-Code: [Select]
             struct foo
             {
                 int bar;
             };
-Code: [/Select]
-        or
+or
             typedef struct
             {
                 int bar;
             } foo;
-      Under C++ you can declare a variable of type 'foo' indifferently with both declarations because
-      the global and struct namespaces are coincident meaning that the type 'foo' will be defined in
-      any case, and the statement:
-Code: [Select]
+Under C++ you can declare a variable of type 'foo' indifferently with both declarations because the global and struct namespaces are coincident meaning that the type 'foo' will be defined in any case, and the statement:
             foo mystruct = {0};
-      will not produce errors with both declarations.
-      But in C, in the first case, the type 'foo' is defined only in the structs namespace, and the
-      statement above will produce an error. To make it work it should be:
-Code: [Select]
+      will not produce errors with both declarations. But in C, in the first case, the type 'foo' is defined only in the structs namespace, and the statement above will produce an error. To make it work it should be:
             struct foo mystruct = {0};
-      In the second case it will work for both.
-      The solution used is a tweeking of declarations:
-Code: [Select]
-
+In the second case it will work for both. The solution used is a tweeking of declarations:
             struct foo
             {
                 int bar;
             } foo;
-      The above code defines 'foo' in both namespaces and fix the ANSI compliance  (or at least should...).
-    - Porting of C++ only headers.
-      Many headers are C++ only, even if their content can be used under plain C. An example of this
-      type of files are gdiplus.h, Ddraw.h, etc.
-      In the port process of C++ headers to C the helper classes have not been translated.
-      Not all C++ files are currently translated, but they are included in the distribution generating
-      an error "C++ only header!". If you encounter one you can translate it yourself and then make it
-      available, or ask for translation and wait. In any case if the header contains only 'helper' classes don't expect
-      it will be taken in consideration.
+The above code defines 'foo' in both namespaces and fix the ANSI compliance  (or at least should...).
+- Porting of C++ only headers.
+Many headers are C++ only, even if their content can be used under plain C. An example of this type of files are gdiplus.h, Ddraw.h, etc.
+In the port process of C++ headers to C the helper classes have not been translated. Not all C++ files are currently translated, but they are included in the distribution generating an error "C++ only header!". If you encounter one you can translate it yourself and then make it available, or ask for translation and wait. In any case if the header contains only 'helper' classes don't expect it will be taken in consideration.
