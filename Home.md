@@ -53,10 +53,10 @@ The keypoints of this project are:
       I.e. structs, unions, class, enumerations and global namespaces are all coincident in C++.
       Consider these 2 declarations:
 
-`            struct foo`
-            `{`
-                `int bar;`
-            `};`
+> struct foo
+> {
+>      int bar;
+> };
 
         or
 
