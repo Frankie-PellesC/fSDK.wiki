@@ -57,6 +57,7 @@ Code: [Select]
             {
                 int bar;
             };
+Code: [/Select]
         or
             typedef struct
             {
