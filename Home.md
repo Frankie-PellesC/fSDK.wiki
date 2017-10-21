@@ -34,7 +34,6 @@ I'll wait your feedbacks to fix the package then move it to contributions.
         *  Missing `__declspec(selectany)` for **COMDAT** sections.
 
           **MS** is used to multiply define symbols tagging them with this specifier, but unfortunately **PellesC** don't actually support **COMDAT**'s.
-
           Note that the **PellesC** linker have the option '/FORCE:MULTIPLE' that could mimic the behavior of `__declspec(selectany)`, but, opposed to the specifier working way, it will ignore **all** multiple definitions, de facto masking also eventual errors.
 
           The solution actually used, in headers, is the conversion of all symbol instances with an equivalent `#define`.
