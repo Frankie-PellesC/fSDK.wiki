@@ -41,11 +41,11 @@ I'll wait your feedbacks to fix the package then move it to contributions.
            This should work well for base types (`int`, `char`, `float`, `double`, etc), but could be a problem with complex types (`struct`s, `union`s, etc).
         *  **GUID**s, **PROPKEYS**s and other complex types that are tagged by `__declspec(selectany)`.
 
-          They are required for reference on each source file that includes the header. The solution used is to tie them to conditional definition. The symbols are normally defined as 'extern', and instantiated only if the preprocessor symbol 'INITGUID' is defined.
+           They are required for reference on each source file that includes the header. The solution used is to tie them to conditional definition. The symbols are normally defined as 'extern', and instantiated only if the preprocessor symbol 'INITGUID' is defined.
 
-          Defining the symbol in only one source, before the header `#include`, creates a single instance of the symbol while there are multiple `extern` references.
+           Defining the symbol in only one source, before the header `#include`, creates a single instance of the symbol while there are multiple `extern` references.
 
-          The **COMDAT** problem in libraries, where **GUID**'s are instantiated, has been solved splitting definitions in multiple source files.
+           The **COMDAT** problem in libraries, where **GUID**'s are instantiated, has been solved splitting definitions in multiple source files.
     * **ANSI C compliance**.
 
       Many native **MS** headers are write with **C++** in mind, and for this reason are not **ANSI** compliant.
